@@ -1,0 +1,17 @@
+.DS_Store
+*.DS_Store
+
+# 내부 기획 문서 격리 (03_dev_plan 표준)
+00_plan/
+
+# Firebase 개인 인증 설정 (보안 보호 - GitHub 업로드 금지)
+firebase_config.js
+mac/Resources/firebase_config.js
+
+# macOS 빌드 산출물 (04_dev_code 표준)
+mac/build/
+*.app
+*.zip
+
+# 개인 백업 데이터
+HealthTracker_Backup_*.json
