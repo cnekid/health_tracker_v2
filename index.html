@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="HealthTracker">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png?v=2">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -169,20 +169,16 @@
             </div>
           </div>
 
-          <!-- 체중 간략 미니 추이 그래프 (Sparkline) - 클릭 시 체중 상세 화면으로 이동 -->
+          <!-- 체중 추이 그래프 (상세 추이 그래프와 동일 스타일, 직전 6회) - 클릭 시 체중 상세 화면으로 이동 -->
           <div onclick="openMetricDetail('weight', 'home')" class="bg-slate-50 hover:bg-slate-100/80 active:bg-slate-100 border border-slate-200/70 rounded-xl px-2 py-1.5 cursor-pointer transition group">
             <div class="flex justify-between items-center mb-0.5 text-[10px]">
-              <span class="text-slate-600 font-semibold">최근 체중 추이 (직전 5회)</span>
+              <span class="text-slate-600 font-semibold">최근 체중 추이 (직전 6회)</span>
             </div>
-            <!-- 체중 Sparkline SVG -->
-            <div class="h-9 w-full relative">
-              <svg id="weightSparklineSvg" class="w-full h-full overflow-visible" viewBox="0 0 280 48" preserveAspectRatio="none">
+            <!-- 체중 SVG 추이 그래프 (상세 모달 동일 규격) -->
+            <div class="h-32 w-full relative">
+              <svg id="weightSparklineSvg" class="w-full h-full overflow-visible block" viewBox="0 0 350 150">
                 <!-- 동적 렌더링 -->
               </svg>
-            </div>
-            <!-- 날짜 라벨 -->
-            <div id="weightSparklineDates" class="flex justify-between text-[8.5px] text-slate-400 pt-0.5 border-t border-slate-200/60 font-medium">
-              <!-- 동적 렌더링 -->
             </div>
           </div>
 
@@ -226,24 +222,20 @@
             </div>
           </div>
 
-          <!-- 혈압 간략 미니 추이 그래프 (2-line Sparkline, 좌/우 이중 Y축) - 클릭 시 혈압 상세 화면으로 이동 -->
+          <!-- 혈압 추이 그래프 (상세 추이 그래프와 동일 스타일, 직전 6회) - 클릭 시 혈압 상세 화면으로 이동 -->
           <div onclick="openMetricDetail('bp', 'home')" class="bg-slate-50 hover:bg-slate-100/80 active:bg-slate-100 border border-slate-200/70 rounded-xl px-2 py-1.5 cursor-pointer transition group">
             <div class="flex justify-between items-center mb-0.5 text-[10px]">
-              <span class="text-slate-600 font-semibold">최근 혈압 추이 (직전 5회)</span>
+              <span class="text-slate-600 font-semibold">최근 혈압 추이 (직전 6회)</span>
               <div class="flex items-center gap-2 font-semibold text-[9.5px]">
                 <span class="flex items-center gap-1 text-rose-600"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>수축기</span>
                 <span class="flex items-center gap-1 text-sky-600"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>이완기</span>
               </div>
             </div>
-            <!-- 혈압 Sparkline SVG (이중 Y축 스케일) -->
-            <div class="h-9 w-full relative">
-              <svg id="bpSparklineSvg" class="w-full h-full overflow-visible" viewBox="0 0 280 48" preserveAspectRatio="none">
+            <!-- 혈압 SVG 추이 그래프 (상세 모달 동일 규격, 이중 Y축 스케일) -->
+            <div class="h-32 w-full relative">
+              <svg id="bpSparklineSvg" class="w-full h-full overflow-visible block" viewBox="0 0 350 150">
                 <!-- 동적 렌더링 -->
               </svg>
-            </div>
-            <!-- 날짜 라벨 -->
-            <div id="bpSparklineDates" class="flex justify-between text-[8.5px] text-slate-400 pt-0.5 border-t border-slate-200/60 font-medium">
-              <!-- 동적 렌더링 -->
             </div>
           </div>
 
@@ -992,13 +984,9 @@
         <canvas id="cameraCanvas" class="hidden"></canvas>
 
         <!-- 촬영 가이드 오버레이 (단일 네모 점선 영역 - 깔끔한 수동 원터치 촬영 가이드) -->
-        <div class="absolute inset-x-8 inset-y-12 border-2 border-dashed border-emerald-400 rounded-2xl pointer-events-none flex flex-col justify-between p-4 bg-black/10">
+        <div class="absolute inset-x-8 inset-y-12 border-2 border-dashed border-emerald-400 rounded-2xl pointer-events-none flex flex-col justify-start p-4 bg-black/10">
           <div class="text-[11px] text-emerald-300 font-medium text-center bg-black/70 py-1.5 px-2 rounded-lg leading-relaxed shadow">
             혈압계의 결과가 잘 보이게 네모 점선 영역을 맞춰주세요
-          </div>
-
-          <div id="ocrProcessingNotice" class="text-[11px] text-center font-medium text-slate-200 bg-black/70 py-1.5 px-3 rounded-lg mx-auto shadow">
-            수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요
           </div>
         </div>
 
@@ -2885,83 +2873,17 @@
 
     function renderWeightSparkline() {
       const svg = document.getElementById('weightSparklineSvg');
-      const datesDiv = document.getElementById('weightSparklineDates');
-      if (svg) svg.innerHTML = '';
-      if (datesDiv) datesDiv.innerHTML = '';
-
-      if (cachedBodyList.length === 0) {
-        if (datesDiv) datesDiv.innerHTML = '<span class="text-[10px] text-slate-400 w-full text-center py-1">기록된 체중 데이터가 없습니다</span>';
-        return;
-      }
-
-      const sliceCount = 5;
-      const recent = cachedBodyList.slice(-sliceCount);
-      const weights = recent.map(r => r.weight);
-      const minW = Math.min(...weights);
-      const maxW = Math.max(...weights);
-      const padW = Math.max(0.1, (maxW - minW) * 0.15);
-      const yMin = minW - padW;
-      const yMax = maxW + padW;
-      const range = (yMax - yMin) || 1;
-
-      const width = 280;
-      const height = 44;
-      const xStart = 20;
-      const xEnd = width - 20;
-      const step = recent.length > 1 ? (xEnd - xStart) / (recent.length - 1) : (xEnd - xStart) / 2;
-
-      let points = [];
-      recent.forEach((item, idx) => {
-        const x = xStart + idx * step;
-        const norm = (item.weight - yMin) / range;
-        const y = height - (norm * (height - 12)) - 6;
-        points.push({ x, y, val: item.weight, date: item.date });
-
-        const span = document.createElement('span');
-        span.innerText = item.date.slice(5).replace('-', '/');
-        datesDiv.appendChild(span);
-      });
-
-      // 배경 그라데이션 영역
-      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
-      defs.innerHTML = `
-        <linearGradient id="weightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
-          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0" />
-        </linearGradient>
-      `;
-      svg.appendChild(defs);
-
-      // Area 채우기
-      if (points.length > 1) {
-        const areaPath = `M ${points[0].x},${height} L ` + points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L ") + ` L ${points[points.length - 1].x},${height} Z`;
-        const pathArea = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        pathArea.setAttribute("d", areaPath);
-        pathArea.setAttribute("fill", "url(#weightGrad)");
-        svg.appendChild(pathArea);
-
-        // 선
-        const linePath = "M " + points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L ");
-        const pathLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        pathLine.setAttribute("d", linePath);
-        pathLine.setAttribute("fill", "none");
-        pathLine.setAttribute("stroke", "#2563eb");
-        pathLine.setAttribute("stroke-width", "2");
-        pathLine.setAttribute("stroke-linecap", "round");
-        svg.appendChild(pathLine);
-      }
-
-      // 포인트 점 및 수치 텍스트
-      points.forEach((p, idx) => {
-        const isLatest = idx === points.length - 1;
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("cx", p.x.toFixed(1));
-        circle.setAttribute("cy", p.y.toFixed(1));
-        circle.setAttribute("r", isLatest ? "3.5" : "2.5");
-        circle.setAttribute("fill", isLatest ? "#2563eb" : "#ffffff");
-        circle.setAttribute("stroke", "#2563eb");
-        circle.setAttribute("stroke-width", "1.5");
-        svg.appendChild(circle);
+      if (!svg) return;
+      const validWeights = cachedBodyList
+        .map(d => (typeof d.weight === 'number' && !isNaN(d.weight)) ? { val: d.weight, date: d.date } : null)
+        .filter(item => item !== null);
+      const pageData = validWeights.slice(-6);
+      renderTrendChartToSvg(svg, {
+        metricKey: 'weight',
+        pageData,
+        isLatestPage: true,
+        legendEl: null,
+        gradId: 'homeWeightGrad'
       });
     }
 
@@ -2991,138 +2913,18 @@
       renderBpSparkline();
     }
 
-    // 홈 탭: 혈압 미니 Sparkline (좌: 수축기 / 우: 이완기 이중 Y축 분리 밴드 구현, 직전 5회)
+    // 홈 탭: 혈압 추이 그래프 (상세 그래프와 동일 규격, 직전 6회)
     function renderBpSparkline() {
       const svg = document.getElementById('bpSparklineSvg');
-      const datesDiv = document.getElementById('bpSparklineDates');
-      if (svg) svg.innerHTML = '';
-      if (datesDiv) datesDiv.innerHTML = '';
-
-      if (cachedBpList.length === 0) {
-        if (datesDiv) datesDiv.innerHTML = '<span class="text-[10px] text-slate-400 w-full text-center py-1">기록된 혈압 데이터가 없습니다</span>';
-        return;
-      }
-
-      const recent = cachedBpList.slice(-5);
-      const width = 280;
-      const height = 48;
-
-      // 1. 수축기(SYS) 좌측 축 범위 독립 계산 (상단 밴드)
-      const sysVals = recent.map(d => d.sys);
-      let minSys = Math.min(...sysVals);
-      let maxSys = Math.max(...sysVals);
-      if (minSys === maxSys) { minSys -= 2; maxSys += 2; }
-      const padSys = Math.max(1, (maxSys - minSys) * 0.15);
-      const sysYMin = minSys - padSys;
-      const sysYMax = maxSys + padSys;
-      const sysRange = sysYMax - sysYMin;
-
-      // 2. 이완기(DIA) 우측 축 범위 독립 계산 (하단 밴드)
-      const diaVals = recent.map(d => d.dia);
-      let minDia = Math.min(...diaVals);
-      let maxDia = Math.max(...diaVals);
-      if (minDia === maxDia) { minDia -= 2; maxDia += 2; }
-      const padDia = Math.max(1, (maxDia - minDia) * 0.15);
-      const diaYMin = minDia - padDia;
-      const diaYMax = maxDia + padDia;
-      const diaRange = diaYMax - diaYMin;
-
-      // 좌우 여백 (축 및 라벨 공간)
-      const xStart = 28;
-      const xEnd = width - 28;
-      const step = recent.length > 1 ? (xEnd - xStart) / (recent.length - 1) : (xEnd - xStart) / 2;
-
-      // 상하 독립 밴드 분할 (수축기: 상단 6~22px / 이완기: 하단 28~44px)
-      // 둘의 변화폭을 각각 극대화하면서도 상호 교차/역전을 완벽 방지
-      const ySysTop = 6;
-      const ySysBottom = 22;
-      const sysPlotH = ySysBottom - ySysTop;
-
-      const yDiaTop = 28;
-      const yDiaBottom = 44;
-      const diaPlotH = yDiaBottom - yDiaTop;
-
-      // 배경 밴드 가이드선 및 좌/우 독립 Y축 눈금/라벨
-      svg.innerHTML = `
-        <!-- 수축기 상단 가이드선 -->
-        <line x1="${xStart}" y1="${ySysTop}" x2="${xEnd}" y2="${ySysTop}" stroke="#fecdd3" stroke-width="0.8" stroke-dasharray="2" opacity="0.6" />
-        <line x1="${xStart}" y1="${ySysBottom}" x2="${xEnd}" y2="${ySysBottom}" stroke="#fecdd3" stroke-width="0.8" stroke-dasharray="2" opacity="0.6" />
-
-        <!-- 이완기 하단 가이드선 -->
-        <line x1="${xStart}" y1="${yDiaTop}" x2="${xEnd}" y2="${yDiaTop}" stroke="#bae6fd" stroke-width="0.8" stroke-dasharray="2" opacity="0.6" />
-        <line x1="${xStart}" y1="${yDiaBottom}" x2="${xEnd}" y2="${yDiaBottom}" stroke="#bae6fd" stroke-width="0.8" stroke-dasharray="2" opacity="0.6" />
-
-        <!-- [좌측 Y축] 수축기 SYS (빨강 눈금) -->
-        <line x1="${xStart}" y1="${ySysTop}" x2="${xStart}" y2="${ySysBottom}" stroke="#f43f5e" stroke-width="1.2" />
-        <text x="${xStart - 4}" y="${ySysTop + 3}" fill="#e11d48" font-size="7.5" font-weight="700" text-anchor="end">${maxSys}</text>
-        <text x="${xStart - 4}" y="${ySysBottom + 1}" fill="#e11d48" font-size="7.5" font-weight="700" text-anchor="end">${minSys}</text>
-
-        <!-- [우측 Y축] 이완기 DIA (파랑 눈금) -->
-        <line x1="${xEnd}" y1="${yDiaTop}" x2="${xEnd}" y2="${yDiaBottom}" stroke="#0284c7" stroke-width="1.2" />
-        <text x="${xEnd + 4}" y="${yDiaTop + 3}" fill="#0284c7" font-size="7.5" font-weight="700" text-anchor="start">${maxDia}</text>
-        <text x="${xEnd + 4}" y="${yDiaBottom + 1}" fill="#0284c7" font-size="7.5" font-weight="700" text-anchor="start">${minDia}</text>
-      `;
-
-      let sysPoints = [];
-      let diaPoints = [];
-
-      recent.forEach((item, idx) => {
-        const x = xStart + idx * step;
-        const ySys = ySysBottom - (((item.sys - sysYMin) / sysRange) * sysPlotH);
-        const yDia = yDiaBottom - (((item.dia - diaYMin) / diaRange) * diaPlotH);
-
-        sysPoints.push({ x, y: ySys, val: item.sys });
-        diaPoints.push({ x, y: yDia, val: item.dia });
-
-        const span = document.createElement('span');
-        span.innerText = item.date.slice(5).replace('-', '/');
-        datesDiv.appendChild(span);
-      });
-
-      // 라인 그리기
-      if (sysPoints.length > 1) {
-        const pathSys = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        pathSys.setAttribute("d", "M " + sysPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L "));
-        pathSys.setAttribute("fill", "none");
-        pathSys.setAttribute("stroke", "#e11d48");
-        pathSys.setAttribute("stroke-width", "2");
-        pathSys.setAttribute("stroke-linecap", "round");
-        pathSys.setAttribute("stroke-linejoin", "round");
-        svg.appendChild(pathSys);
-
-        const pathDia = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        pathDia.setAttribute("d", "M " + diaPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L "));
-        pathDia.setAttribute("fill", "none");
-        pathDia.setAttribute("stroke", "#0284c7");
-        pathDia.setAttribute("stroke-width", "2");
-        pathDia.setAttribute("stroke-linecap", "round");
-        pathDia.setAttribute("stroke-linejoin", "round");
-        svg.appendChild(pathDia);
-      }
-
-      // 포인트 원
-      sysPoints.forEach((p, idx) => {
-        const isLatest = idx === sysPoints.length - 1;
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", p.x.toFixed(1));
-        c.setAttribute("cy", p.y.toFixed(1));
-        c.setAttribute("r", isLatest ? "3.5" : "2.5");
-        c.setAttribute("fill", isLatest ? "#e11d48" : "#ffffff");
-        c.setAttribute("stroke", "#e11d48");
-        c.setAttribute("stroke-width", "1.5");
-        svg.appendChild(c);
-      });
-
-      diaPoints.forEach((p, idx) => {
-        const isLatest = idx === diaPoints.length - 1;
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", p.x.toFixed(1));
-        c.setAttribute("cy", p.y.toFixed(1));
-        c.setAttribute("r", isLatest ? "3.5" : "2.5");
-        c.setAttribute("fill", isLatest ? "#0284c7" : "#ffffff");
-        c.setAttribute("stroke", "#0284c7");
-        c.setAttribute("stroke-width", "1.5");
-        svg.appendChild(c);
+      if (!svg) return;
+      const validBpData = cachedBpList.filter(d => typeof d.sys === 'number' && !isNaN(d.sys) && typeof d.dia === 'number' && !isNaN(d.dia));
+      const pageData = validBpData.slice(-6);
+      renderTrendChartToSvg(svg, {
+        metricKey: 'bp',
+        pageData,
+        isLatestPage: true,
+        legendEl: null,
+        gradId: 'homeBpGrad'
       });
     }
 
@@ -3616,19 +3418,8 @@
       }
 
       const CHUNK_SIZE = 6;
-      const totalW = 350;
-      const totalH = 150;
-      const padLeft = 40;
-      const padRight = 40;
-      const leftAxisX = padLeft - 8;   // 32
-      const rightAxisX = totalW - padRight + 8; // 318
-
-      svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
-      svg.style.minWidth = "100%";
-      svg.style.width = "100%";
 
       if (metricKey === 'bp') {
-        // [혈압]: 좌측 수축기(SYS) 축(상단 밴드) / 우측 이완기(DIA) 축(하단 밴드) 분리
         const validBpData = dataset.filter(d => typeof d.sys === 'number' && !isNaN(d.sys) && typeof d.dia === 'number' && !isNaN(d.dia));
         if (validBpData.length === 0) {
           svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#94a3b8" font-size="12">혈압 측정 데이터가 없습니다</text>`;
@@ -3645,7 +3436,68 @@
         const pageData = validBpData.slice(startIdx, endIdx);
 
         updateChartNavControls(startIdx, maxOffset, pageData);
+        renderTrendChartToSvg(svg, {
+          metricKey,
+          pageData,
+          isLatestPage: detailChartPageOffset === 0,
+          legendEl,
+          gradId: 'detailGrad'
+        });
+      } else {
+        const validItems = dataset.map(d => {
+          let raw = metricKey === 'pulse' ? d.pulse : d[metricKey];
+          return (typeof raw === 'number' && !isNaN(raw)) ? { val: raw, date: d.date } : null;
+        }).filter(item => item !== null);
 
+        if (validItems.length === 0) {
+          svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#94a3b8" font-size="12">해당 지표의 측정 데이터가 없습니다</text>`;
+          updateChartNavControls(0, 0, []);
+          return;
+        }
+
+        const maxOffset = Math.max(0, Math.ceil(validItems.length / CHUNK_SIZE) - 1);
+        if (detailChartPageOffset > maxOffset) detailChartPageOffset = maxOffset;
+        if (detailChartPageOffset < 0) detailChartPageOffset = 0;
+
+        const endIdx = validItems.length - (detailChartPageOffset * CHUNK_SIZE);
+        const startIdx = Math.max(0, endIdx - CHUNK_SIZE);
+        const pageData = validItems.slice(startIdx, endIdx);
+
+        updateChartNavControls(startIdx, maxOffset, pageData);
+        renderTrendChartToSvg(svg, {
+          metricKey,
+          pageData,
+          isLatestPage: detailChartPageOffset === 0,
+          legendEl,
+          gradId: 'detailGrad'
+        });
+      }
+
+      initDetailChartSwipeGestures();
+    }
+
+    // 공통 추이 그래프 SVG 렌더러 (홈 카드 & 상세 모달 공용)
+    function renderTrendChartToSvg(svg, { metricKey, pageData, isLatestPage, legendEl, gradId }) {
+      svg.innerHTML = '';
+      if (legendEl) legendEl.innerHTML = '';
+
+      const totalW = 350;
+      const totalH = 150;
+      const padLeft = 40;
+      const padRight = 40;
+      const leftAxisX = padLeft - 8;   // 32
+      const rightAxisX = totalW - padRight + 8; // 318
+
+      svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+      svg.style.minWidth = "100%";
+      svg.style.width = "100%";
+
+      if (!pageData || pageData.length === 0) {
+        svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#94a3b8" font-size="12">측정 데이터가 없습니다</text>`;
+        return;
+      }
+
+      if (metricKey === 'bp') {
         const sysVals = pageData.map(d => d.sys);
         let minSys = Math.min(...sysVals);
         let maxSys = Math.max(...sysVals);
@@ -3664,7 +3516,6 @@
         const diaYMax = maxDia + padDia;
         const diaRange = diaYMax - diaYMin;
 
-        // 상하 분할 밴드 좌표 (상단 밴드: 수축기 22~64px / 하단 밴드: 이완기 76~118px)
         const ySysTop = 22;
         const ySysBottom = 64;
         const sysPlotH = ySysBottom - ySysTop;
@@ -3675,14 +3526,11 @@
         const diaPlotH = yDiaBottom - yDiaTop;
         const midDiaY = (yDiaTop + yDiaBottom) / 2;
 
-        // 가이드 수평 점선
         svg.innerHTML = `
-          <!-- 수축기 상단 밴드 가이드선 -->
           <line x1="${leftAxisX}" y1="${ySysTop}" x2="${rightAxisX}" y2="${ySysTop}" stroke="#fecdd3" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6" />
           <line x1="${leftAxisX}" y1="${midSysY}" x2="${rightAxisX}" y2="${midSysY}" stroke="#f1f5f9" stroke-width="0.8" stroke-dasharray="3,3" />
           <line x1="${leftAxisX}" y1="${ySysBottom}" x2="${rightAxisX}" y2="${ySysBottom}" stroke="#fecdd3" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6" />
 
-          <!-- 이완기 하단 밴드 가이드선 -->
           <line x1="${leftAxisX}" y1="${yDiaTop}" x2="${rightAxisX}" y2="${yDiaTop}" stroke="#bae6fd" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6" />
           <line x1="${leftAxisX}" y1="${midDiaY}" x2="${rightAxisX}" y2="${midDiaY}" stroke="#f1f5f9" stroke-width="0.8" stroke-dasharray="3,3" />
           <line x1="${leftAxisX}" y1="${yDiaBottom}" x2="${rightAxisX}" y2="${yDiaBottom}" stroke="#bae6fd" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6" />
@@ -3697,7 +3545,6 @@
           `;
         }
 
-        // [좌측 Y축] 수축기 전용 축 (SYS: 빨강 눈금)
         const leftAxisG = document.createElementNS("http://www.w3.org/2000/svg", "g");
         leftAxisG.innerHTML = `
           <line x1="${leftAxisX}" y1="${ySysTop - 4}" x2="${leftAxisX}" y2="${ySysBottom + 4}" stroke="#f43f5e" stroke-width="1.5" />
@@ -3708,7 +3555,6 @@
         `;
         svg.appendChild(leftAxisG);
 
-        // [우측 Y축] 이완기 전용 축 (DIA: 파랑 눈금)
         const rightAxisG = document.createElementNS("http://www.w3.org/2000/svg", "g");
         rightAxisG.innerHTML = `
           <line x1="${rightAxisX}" y1="${yDiaTop - 4}" x2="${rightAxisX}" y2="${yDiaBottom + 4}" stroke="#0284c7" stroke-width="1.5" />
@@ -3730,7 +3576,7 @@
           sysPts.push({ x, y: ySys, val: item.sys, date: item.date });
           diaPts.push({ x, y: yDia, val: item.dia, date: item.date });
 
-          const isLatest = (detailChartPageOffset === 0 && idx === pageData.length - 1);
+          const isLatest = (isLatestPage && idx === pageData.length - 1);
           const dateTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
           dateTxt.setAttribute("x", x.toFixed(1));
           dateTxt.setAttribute("y", totalH - 10);
@@ -3764,7 +3610,7 @@
         }
 
         sysPts.forEach((p, idx) => {
-          const isLatest = (detailChartPageOffset === 0 && idx === sysPts.length - 1);
+          const isLatest = (isLatestPage && idx === sysPts.length - 1);
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           c.setAttribute("cx", p.x.toFixed(1));
           c.setAttribute("cy", p.y.toFixed(1));
@@ -3787,7 +3633,7 @@
         });
 
         diaPts.forEach((p, idx) => {
-          const isLatest = (detailChartPageOffset === 0 && idx === diaPts.length - 1);
+          const isLatest = (isLatestPage && idx === diaPts.length - 1);
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           c.setAttribute("cx", p.x.toFixed(1));
           c.setAttribute("cy", p.y.toFixed(1));
@@ -3808,30 +3654,7 @@
           txt.textContent = p.val;
           svg.appendChild(txt);
         });
-
       } else {
-        // [단일 지표]: 체중, 체지방률, 골격근량, BMI 등
-        const validItems = dataset.map(d => {
-          let raw = metricKey === 'pulse' ? d.pulse : d[metricKey];
-          return (typeof raw === 'number' && !isNaN(raw)) ? { val: raw, date: d.date } : null;
-        }).filter(item => item !== null);
-
-        if (validItems.length === 0) {
-          svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#94a3b8" font-size="12">해당 지표의 측정 데이터가 없습니다</text>`;
-          updateChartNavControls(0, 0, []);
-          return;
-        }
-
-        const maxOffset = Math.max(0, Math.ceil(validItems.length / CHUNK_SIZE) - 1);
-        if (detailChartPageOffset > maxOffset) detailChartPageOffset = maxOffset;
-        if (detailChartPageOffset < 0) detailChartPageOffset = 0;
-
-        const endIdx = validItems.length - (detailChartPageOffset * CHUNK_SIZE);
-        const startIdx = Math.max(0, endIdx - CHUNK_SIZE);
-        const pageData = validItems.slice(startIdx, endIdx);
-
-        updateChartNavControls(startIdx, maxOffset, pageData);
-
         const vals = pageData.map(item => item.val);
         let minV = Math.min(...vals);
         let maxV = Math.max(...vals);
@@ -3843,7 +3666,7 @@
 
         const yTop = 26;
         const yBottom = 112;
-        const plotH = yBottom - yTop; // 86
+        const plotH = yBottom - yTop;
         const midY = (yTop + yBottom) / 2;
 
         svg.innerHTML = `
@@ -3877,7 +3700,7 @@
           const y = yBottom - (((v - yMin) / range) * plotH);
           pts.push({ x, y, val: v, date: item.date });
 
-          const isLatest = (detailChartPageOffset === 0 && idx === pageData.length - 1);
+          const isLatest = (isLatestPage && idx === pageData.length - 1);
           const dateTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
           dateTxt.setAttribute("x", x.toFixed(1));
           dateTxt.setAttribute("y", totalH - 10);
@@ -3892,7 +3715,7 @@
 
         const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
         defs.innerHTML = `
-          <linearGradient id="detailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
             <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0" />
           </linearGradient>
@@ -3903,7 +3726,7 @@
           const areaPath = `M ${pts[0].x.toFixed(1)},${yBottom} L ` + pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L ") + ` L ${pts[pts.length - 1].x.toFixed(1)},${yBottom} Z`;
           const pathArea = document.createElementNS("http://www.w3.org/2000/svg", "path");
           pathArea.setAttribute("d", areaPath);
-          pathArea.setAttribute("fill", "url(#detailGrad)");
+          pathArea.setAttribute("fill", `url(#${gradId})`);
           svg.appendChild(pathArea);
 
           const pathLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -3917,7 +3740,7 @@
         }
 
         pts.forEach((p, idx) => {
-          const isLatest = (detailChartPageOffset === 0 && idx === pts.length - 1);
+          const isLatest = (isLatestPage && idx === pts.length - 1);
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           c.setAttribute("cx", p.x.toFixed(1));
           c.setAttribute("cy", p.y.toFixed(1));
@@ -3940,8 +3763,6 @@
           svg.appendChild(txt);
         });
       }
-
-      initDetailChartSwipeGestures();
     }
 
     // ----------------------------------------------------
@@ -5642,10 +5463,8 @@
       const modal = document.getElementById('cameraOcrModal');
       modal.classList.remove('hidden');
       const video = document.getElementById('cameraVideo');
-      const notice = document.getElementById('ocrProcessingNotice');
       const deniedOverlay = document.getElementById('cameraPermissionDeniedOverlay');
       deniedOverlay.classList.add('hidden');
-      if (notice) notice.innerText = "수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요";
 
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({
@@ -6081,8 +5900,6 @@
     async function captureAndOcr() {
       const video = document.getElementById('cameraVideo');
       const canvas = document.getElementById('cameraCanvas');
-      const notice = document.getElementById('ocrProcessingNotice');
-      if (notice) notice.innerText = "⏳ 혈압 수치 판독 중... 잠시만 기다려주세요";
 
       // 1) 셔터 플래시 효과 (찰칵 시각적 피드백)
       if (video) {
@@ -6126,7 +5943,6 @@
         parsed = await recognizeBloodPressureFromCanvas(canvas);
       }
 
-      if (notice) notice.innerText = "수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요";
       closeCameraOcrModal();
 
       if (parsed && isValidBp(parsed)) {
@@ -6142,9 +5958,6 @@
       const file = e.target.files[0];
       if (!file) return;
 
-      const notice = document.getElementById('ocrProcessingNotice');
-      if (notice) notice.innerText = "⏳ 사진 분석 중... 잠시만 기다려주세요";
-
       try {
         const reader = new FileReader();
         reader.onload = async (event) => {
@@ -6157,7 +5970,6 @@
             rawCtx.drawImage(img, 0, 0);
 
             const parsed = await recognizeBloodPressureFromCanvas(rawCanvas);
-            if (notice) notice.innerText = "수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요";
             closeCameraOcrModal();
 
             if (parsed && isValidBp(parsed)) {
@@ -6167,7 +5979,6 @@
             }
           };
           img.onerror = () => {
-            if (notice) notice.innerText = "수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요";
             closeCameraOcrModal();
             showOcrVerifyModal(null, null, null, true);
           };
@@ -6176,7 +5987,6 @@
         reader.readAsDataURL(file);
       } catch (err) {
         console.error("사진 파일 처리 오류:", err);
-        if (notice) notice.innerText = "수치가 점선 안에 들어오면 아래 [화면 촬영]을 눌러주세요";
         closeCameraOcrModal();
         showOcrVerifyModal(null, null, null, true);
       }

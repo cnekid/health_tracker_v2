@@ -33,39 +33,39 @@
     }
   </style>
 </head>
-<body class="text-slate-800 p-4 sm:p-6 max-w-3xl mx-auto space-y-4">
+<body class="text-slate-800 p-4 sm:p-6 max-w-4xl mx-auto space-y-4">
 
   <!-- ================= 1. 상단 글로벌 헤더 (핸드폰 앱 톤앤매너 동일) ================= -->
-  <header class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg font-bold shadow-sm">
+  <header class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 shrink-0 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg font-bold shadow-sm">
         <i class="fa-solid fa-weight-scale"></i>
       </div>
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">HealthTracker V2</h1>
-          <span class="text-[10px] bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-full border border-blue-100 flex items-center gap-1 shadow-2xs">
-            <i class="fa-solid fa-bluetooth text-[9px]"></i> 독립 앱 · BLE 실측
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">HealthTracker V2</h1>
+          <span class="text-[10px] bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-full border border-blue-100 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
+            <i class="fa-brands fa-bluetooth-b text-[9px]"></i> 독립 앱 · BLE 실측
           </span>
         </div>
-        <p class="text-xs text-slate-500 font-medium mt-0.5">물리 체중계 실측 연동 & Firebase 클라우드 자동 저장</p>
+        <p class="text-xs text-slate-500 font-medium mt-0.5 sm:whitespace-nowrap">물리 체중계 실측 연동 & Firebase 클라우드 자동 저장</p>
       </div>
     </div>
 
     <!-- 우측 상태 및 설정 버튼 -->
-    <div class="flex items-center gap-2 self-end sm:self-auto">
-      <span id="macAddrBadge" class="text-[11px] font-mono font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg">
+    <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-end md:self-auto">
+      <span id="macAddrBadge" class="text-[11px] font-mono font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0">
         AC:12:BB:39:44:E3
       </span>
-      <span id="firebaseStatusBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1">
+      <span id="firebaseStatusBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 whitespace-nowrap shrink-0">
         <i class="fa-solid fa-cloud text-[10px] text-slate-400"></i>
         <span>클라우드 확인 중</span>
       </span>
-      <button onclick="openIphoneSyncModal()" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-semibold transition flex items-center gap-1 shadow-2xs">
+      <button onclick="openIphoneSyncModal()" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
         <i class="fa-solid fa-qrcode text-emerald-600"></i>
         <span>아이폰 연동 QR</span>
       </button>
-      <button onclick="openFirebaseSettingsModal()" class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-lg text-xs font-semibold transition flex items-center gap-1 shadow-2xs">
+      <button onclick="openFirebaseSettingsModal()" class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
         <i class="fa-solid fa-gear text-slate-400"></i>
         <span>설정</span>
       </button>
@@ -74,24 +74,24 @@
 
   <!-- ================= 2. 탐색 제어 액션 바 ================= -->
   <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <!-- 탐색 시작 버튼 -->
-      <button id="btnStartScan" onclick="startScaleScan()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition shadow-sm">
+      <button id="btnStartScan" onclick="startScaleScan()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl inline-flex items-center gap-2 transition shadow-sm whitespace-nowrap">
         <i class="fa-solid fa-play text-[10px]"></i>
         <span>📡 탐색 시작</span>
       </button>
       <!-- 탐색 중단 버튼 -->
-      <button id="btnStopScan" onclick="stopScaleScan()" class="hidden px-4 py-2 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition shadow-sm">
+      <button id="btnStopScan" onclick="stopScaleScan()" class="hidden px-4 py-2 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-xs rounded-xl inline-flex items-center gap-2 transition shadow-sm whitespace-nowrap">
         <i class="fa-solid fa-stop text-[10px]"></i>
         <span>⏹️ 탐색 일시중단</span>
       </button>
       <!-- 다시 측정(초기화) 버튼 -->
-      <button onclick="resetScaleMeasurement()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition border border-slate-200">
+      <button onclick="resetScaleMeasurement()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition border border-slate-200 whitespace-nowrap">
         <i class="fa-solid fa-rotate-right text-slate-500 text-[11px]"></i>
         <span>🔄 다시 측정</span>
       </button>
       <!-- 프로그램 완전 종료 버튼 -->
-      <button onclick="exitHealthTracker()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition border border-rose-200">
+      <button onclick="exitHealthTracker()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition border border-rose-200 whitespace-nowrap">
         <i class="fa-solid fa-power-off text-rose-500 text-[11px]"></i>
         <span>🛑 앱 완전 종료</span>
       </button>
@@ -418,10 +418,10 @@
     function updateFirebaseBadge(connected, projectId = '') {
       const el = document.getElementById('firebaseStatusBadge');
       if (connected) {
-        el.className = "text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg flex items-center gap-1";
-        el.innerHTML = `<i class="fa-solid fa-cloud-check text-[10px] text-emerald-600"></i><span>클라우드 연동됨</span>`;
+        el.className = "text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 whitespace-nowrap shrink-0";
+        el.innerHTML = `<i class="fa-solid fa-circle-check text-[10px] text-emerald-600"></i><span>클라우드 연동됨</span>`;
       } else {
-        el.className = "text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg flex items-center gap-1";
+        el.className = "text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 whitespace-nowrap shrink-0";
         el.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-[10px] text-amber-500"></i><span>클라우드 미설정</span>`;
       }
     }
