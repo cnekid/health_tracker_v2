@@ -174,7 +174,7 @@ final class LocalHttpServer {
         // 6. POST /api/exit
         if method == "POST" && path.starts(with: "/api/exit") {
             radar.stopScan()
-            radar.log("🛑 [종료 요청] HealthTracker V2를 종료합니다.", color: "rose")
+            radar.log("🛑 [종료 요청] HealthTracker를 종료합니다.", color: "rose")
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
                 self?.onExitRequested?()
             }
@@ -232,7 +232,7 @@ final class LocalHttpServer {
             }
             return buildResponse(
                 status: 500,
-                body: "<h1>HealthTracker V2</h1><p>번들 내 monitor.html을 찾을 수 없습니다.</p>",
+                body: "<h1>HealthTracker</h1><p>번들 내 monitor.html을 찾을 수 없습니다.</p>",
                 contentType: "text/html; charset=utf-8"
             )
         }

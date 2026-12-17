@@ -55,7 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "HealthTracker V2 - 체중계 서비스"
+        window.title = "HealthTracker - 체중계 서비스"
         window.minSize = NSSize(width: 680, height: 640)
         window.center()
 
@@ -77,7 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
         appMenuItem.submenu = appMenu
-        appMenu.addItem(withTitle: "HealthTracker V2 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "HealthTracker 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         // Edit Menu (WKWebView 입력창 복사/붙여넣기 지원)
         let editMenuItem = NSMenuItem()
@@ -104,7 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
         completionHandler: @escaping () -> Void
     ) {
         let alert = NSAlert()
-        alert.messageText = "HealthTracker V2"
+        alert.messageText = "HealthTracker"
         alert.informativeText = message
         alert.addButton(withTitle: "확인")
         alert.beginSheetModal(for: window) { _ in
@@ -119,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
         completionHandler: @escaping (Bool) -> Void
     ) {
         let alert = NSAlert()
-        alert.messageText = "HealthTracker V2"
+        alert.messageText = "HealthTracker"
         alert.informativeText = message
         alert.addButton(withTitle: "확인")
         alert.addButton(withTitle: "취소")

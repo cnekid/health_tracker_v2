@@ -3,7 +3,7 @@ set -euo pipefail
 
 MAC_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$MAC_DIR/.." && pwd)"
-APP_NAME="HealthTracker_V2"
+APP_NAME="HealthTracker"
 VERSION="2.0.0"
 BUILD_DIR="$MAC_DIR/build"
 APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
